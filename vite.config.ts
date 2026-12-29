@@ -6,6 +6,9 @@ import {defineConfig, loadEnv} from 'vite';
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
+    // GitHub Pages (built in Actions) serves from /<repo-name>/, case-sensitive.
+    // Vercel and local dev serve from the root.
+    base: process.env.GITHUB_ACTIONS ? '/Portfolio/' : '/',
     plugins: [react(), tailwindcss()],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
@@ -22,11 +25,3 @@ export default defineConfig(({mode}) => {
     },
   };
 });
-
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-
-export default defineConfig({
-  plugins: [react()],
-  base: '/your-repository-name/', // Must match your GitHub repo name exactly
-})
